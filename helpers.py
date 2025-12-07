@@ -1,6 +1,6 @@
 from typing import List
 import yfinance as yf
-from datetime import datetime
+from datetime import datetime, timedelta
 import pandas as pd
 import numpy as np
 
@@ -26,3 +26,12 @@ def calculate_weekly_log_returns(data: pd.DataFrame) -> pd.DataFrame:
 # Helper function to calculate cumulative log returns
 def calculate_cumulative_log_returns(data: pd.DataFrame) -> pd.DataFrame:
     return np.cumsum(calculate_daily_log_returns(data))
+
+# Helper function to get risk free rate from Yahoo Finance
+def get_risk_free_rate(start_date: datetime = datetime.now() - timedelta(days=365), end_date: datetime = datetime.now()) -> float:
+    risk_free_rate = yf.download('^TNX', start=start_date, end=end_date)
+    # Get the latest closing yield (in percent)
+    latest_annual_yield_pct = risk_free_rate['Close'].iloc[-1]
+    # Convert percent to decimal to get a yearly risk-free rate
+    yearly_risk_free_rate = latest_annual_yield_pct / 100
+    return yearly_risk_free_rate
