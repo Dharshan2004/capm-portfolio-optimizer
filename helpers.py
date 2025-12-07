@@ -32,6 +32,10 @@ def get_risk_free_rate(start_date: datetime = datetime.now() - timedelta(days=36
     risk_free_rate = yf.download('^TNX', start=start_date, end=end_date)
     # Get the latest closing yield (in percent)
     latest_annual_yield_pct = risk_free_rate['Close'].iloc[-1]
+    # Ensure it's a scalar float (handle case where it might be a Series)
+    if isinstance(latest_annual_yield_pct, pd.Series):
+        latest_annual_yield_pct = latest_annual_yield_pct.iloc[0]
+    latest_annual_yield_pct = float(latest_annual_yield_pct)
     # Convert percent to decimal to get a yearly risk-free rate
     yearly_risk_free_rate = latest_annual_yield_pct / 100
     return yearly_risk_free_rate

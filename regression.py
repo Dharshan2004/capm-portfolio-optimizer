@@ -35,3 +35,6 @@ def model_regression(stock_returns: pd.DataFrame, market_returns: pd.DataFrame) 
         reg.fit(X, y)
         models[stock] = reg
     return models
+
+def retrieve_betas(models: dict) -> np.array:
+    return np.array([models[stock].coef_[0] for stock in models.keys()])
