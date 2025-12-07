@@ -39,3 +39,8 @@ def get_risk_free_rate(start_date: datetime = datetime.now() - timedelta(days=36
     # Convert percent to decimal to get a yearly risk-free rate
     yearly_risk_free_rate = latest_annual_yield_pct / 100
     return yearly_risk_free_rate
+
+def calculate_sigma(stock_returns: pd.DataFrame) -> np.array:
+    daily_cov = stock_returns.cov()
+    sigma = daily_cov * 252
+    return sigma.values
