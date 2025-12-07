@@ -1,4 +1,4 @@
-from visualisation import plot_efficient_frontier
+from visualisation import plot_efficient_frontier, extract_regression_statistics, display_regression_models
 from regression import setup_data, model_regression, retrieve_betas
 from optimizer import optimize_portfolio, calculate_expected_return_vector
 from helpers import calculate_sigma, get_risk_free_rate
@@ -145,6 +145,10 @@ def main():
     covariance_matrix = calculate_sigma(stock_returns)
     risk_free_rate = format_risk_free_rate(get_risk_free_rate())
     
+    # Display regression models for each stock
+    regression_statistics = extract_regression_statistics(regression_models, stock_returns, market_returns)
+    display_regression_models(regression_models, stock_returns, market_returns, regression_statistics)
+    
     # Optimize portfolio allocation using pre-calculated values to avoid duplication
     optimized_portfolio = optimize_portfolio(
         stock_returns, market_returns,
@@ -161,7 +165,7 @@ def main():
     
     # Generate visualization
     plot_efficient_frontier(
-        optimized_portfolio, stock_returns, expected_returns, covariance_matrix
+        optimized_portfolio, stock_returns, expected_returns, covariance_matrix, risk_free_rate
     )
 
 
