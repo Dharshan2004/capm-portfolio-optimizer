@@ -38,20 +38,22 @@ def calculate_expected_return_vector(stock_returns: pd.DataFrame, betas: np.arra
     
     return expected_returns
 
-def optimize_portfolio(stock_returns: pd.DataFrame, market_returns: pd.DataFrame, verbose: bool = False, max_weight: float = None) -> dict:
-    # Calculate betas using regression
-    models = model_regression(stock_returns, market_returns)
-    betas = retrieve_betas(models)
-    # Calculate expected returns vector using betas and market returns (CAPM)
-    expected_returns = calculate_expected_return_vector(stock_returns, betas, market_returns)
-    # Calculate covariance matrix
-    sigma = calculate_sigma(stock_returns)
-    # Get risk-free rate
-    risk_free_rate = get_risk_free_rate()
-    if isinstance(risk_free_rate, pd.Series):
-        risk_free_rate = float(risk_free_rate.iloc[0])
-    else:
-        risk_free_rate = float(risk_free_rate)
+def optimize_portfolio(stock_returns: pd.DataFrame, market_returns: pd.DataFrame, 
+                       verbose: bool = False, max_weight: float = None,
+                       expected_returns: np.array = None, sigma: np.array = None, 
+                       risk_free_rate: float = None) -> dict:
+                       
+    # Use provided values or calculate if not provided
+    if expected_returns is None or sigma is None or risk_free_rate is None:
+        models = model_regression(stock_returns, market_returns)
+        betas = retrieve_betas(models)
+        expected_returns = calculate_expected_return_vector(stock_returns, betas, market_returns)
+        sigma = calculate_sigma(stock_returns)
+        risk_free_rate = get_risk_free_rate()
+        if isinstance(risk_free_rate, pd.Series):
+            risk_free_rate = float(risk_free_rate.iloc[0])
+        else:
+            risk_free_rate = float(risk_free_rate)
     
     if verbose:
         print("\nExpected Returns (annualized):")
