@@ -1,4 +1,4 @@
-from helpers import get_stock_data, calculate_daily_log_returns, calculate_weekly_log_returns, calculate_cumulative_log_returns
+from helpers import get_stock_data, calculate_daily_log_returns
 import pandas as pd
 import numpy as np
 from typing import List, Tuple
